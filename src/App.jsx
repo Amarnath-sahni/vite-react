@@ -142,7 +142,7 @@ Message: ${form.message || "Looking forward to knowing you!"}
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#873d56] leading-tight">
                   Hey,
                   <br />
-                  Library Mate! ❤️
+                  Library Mate!
                   <span className="text-rose-400"> 🌷</span>
                 </h1>
 
