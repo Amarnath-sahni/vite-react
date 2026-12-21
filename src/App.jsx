@@ -1,23 +1,10 @@
 
 import { useState } from "react";
 
-// Portfolio components temporarily disabled
-// import HeroSection from "./components/HeroSection";
-// import Exprience from "./components/Exprience.jsx";
-// import AchievementsSection from "./components/AchievementsSection.jsx";
-// import ProjectsSection from "./components/ProjectsSection.jsx";
-// import Footer from "./components/Footer.jsx";
-// import FeedbackSection from "./components/FeedbackSection.jsx";
-// import SkillsSection from "./components/SkillsSection.jsx";
-
-const App = () => {
+export default function App() {
   const [accepted, setAccepted] = useState(false);
   const [declined, setDeclined] = useState(false);
-
-  const [noPosition, setNoPosition] = useState({
-    top: "65%",
-    left: "65%",
-  });
+  const [noPosition, setNoPosition] = useState(null);
 
   const [form, setForm] = useState({
     date: "",
@@ -27,50 +14,45 @@ const App = () => {
     message: "",
   });
 
-  // Your contact details
+  // YOUR CONTACT DETAILS
   const MY_WHATSAPP = "91XXXXXXXXXX";
   const MY_EMAIL = "your-email@example.com";
 
-  // Move NO button randomly around the screen
+  // Move NO button to a random position
   const moveNoButton = () => {
-    const buttonWidth = 130;
+    const buttonWidth = 155;
     const buttonHeight = 55;
 
-    const maxX = Math.max(10, window.innerWidth - buttonWidth);
-    const maxY = Math.max(10, window.innerHeight - buttonHeight);
+    const maxX = Math.max(10, window.innerWidth - buttonWidth - 15);
+    const maxY = Math.max(10, window.innerHeight - buttonHeight - 15);
 
     setNoPosition({
-      left: `${Math.random() * maxX}px`,
-      top: `${Math.random() * maxY}px`,
+      left: `${10 + Math.random() * (maxX - 10)}px`,
+      top: `${10 + Math.random() * (maxY - 10)}px`,
     });
   };
 
-  // Handle input changes
   const handleChange = (e) => {
-    const { name, value } = e.target;
-
     setForm((prev) => ({
       ...prev,
-      [name]: value,
+      [e.target.name]: e.target.value,
     }));
   };
 
-  // Prepare message
   const getMessage = () => `
 Hello! ❤️
 
 I'd love to connect with you.
 
-Preferred meeting date: ${form.date || "Not decided"}
-Preferred time: ${form.time || "Flexible"}
+Meeting date: ${form.date || "Not decided"}
+Meeting time: ${form.time || "Flexible"}
 
 Contact type: ${form.contactType}
-Contact: ${form.contact || "Not provided"}
+Contact: ${form.contact}
 
 Message: ${form.message || "Looking forward to knowing you!"}
 `;
 
-  // WhatsApp
   const sendWhatsApp = () => {
     if (!form.contact.trim()) {
       alert("Please enter your contact information.");
@@ -84,7 +66,6 @@ Message: ${form.message || "Looking forward to knowing you!"}
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  // Email
   const sendEmail = () => {
     if (!form.contact.trim()) {
       alert("Please enter your contact information.");
@@ -94,231 +75,306 @@ Message: ${form.message || "Looking forward to knowing you!"}
     const subject = encodeURIComponent("A little hello ❤️");
     const body = encodeURIComponent(getMessage());
 
-    window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+    window.location.href =
+      `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
   };
 
-  // Declined screen
+  // DECLINED PAGE
   if (declined) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-pink-50 p-5">
-        <div className="bg-white max-w-md w-full p-10 rounded-3xl shadow-xl text-center">
+      <main className="min-h-[100svh] flex items-center justify-center bg-[#fff4f5] p-5">
+        <div className="bg-white max-w-md w-full rounded-[32px] p-10 text-center shadow-xl border border-rose-100">
           <div className="text-6xl mb-5">🌷</div>
-
-          <h1 className="text-3xl font-serif text-pink-700 mb-4">
+          <h1 className="text-3xl font-serif text-rose-800 mb-4">
             Thank you for being honest.
           </h1>
-
           <p className="text-gray-500 leading-7">
             No worries at all. Your choice deserves respect.
             Wishing you happiness and beautiful days ahead.
           </p>
-
-          <p className="mt-6 text-pink-600">
+          <p className="mt-6 text-rose-500 font-serif">
             Take care! ❤️
           </p>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-100 via-rose-50 to-pink-200 p-5 overflow-hidden">
+    <main className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#fff0f2] via-[#fff8f5] to-[#fce1e8] px-4 py-5 md:py-6">
 
-      {/* Main proposal card */}
-      <div className="bg-white/90 backdrop-blur-md w-full max-w-lg p-7 md:p-10 rounded-[30px] shadow-2xl border border-pink-100 text-center">
+      {/* BACKGROUND DECORATIONS */}
+      <div className="absolute top-10 left-10 text-rose-200 text-5xl opacity-60 pointer-events-none">
+        ♡
+      </div>
+      <div className="absolute bottom-10 right-12 text-rose-200 text-6xl opacity-60 pointer-events-none">
+        ♡
+      </div>
+      <div className="absolute top-1/4 right-10 text-rose-300 text-2xl pointer-events-none">
+        ✦
+      </div>
+      <div className="absolute bottom-1/4 left-12 text-rose-300 text-2xl pointer-events-none">
+        ✧
+      </div>
 
-        <div className="text-6xl mb-5">💌</div>
+      {/* MAIN CARD */}
+      <section className="relative z-10 w-full max-w-4xl bg-white/80 backdrop-blur-xl border border-white rounded-[32px] shadow-[0_25px_80px_rgba(190,90,120,0.15)] overflow-hidden">
 
-        {!accepted ? (
-          <>
-            <p className="text-xs tracking-[4px] text-pink-500 font-semibold mb-4">
-              A LITTLE NOTE FOR YOU
-            </p>
+        {/* TOP DECORATIVE LINE */}
+        <div className="h-1.5 bg-gradient-to-r from-rose-200 via-rose-500 to-rose-200" />
 
-            <h1 className="text-4xl md:text-5xl font-serif text-pink-700 mb-6">
-              Hey, Stranger! 🌷
-            </h1>
+        <div className="p-6 sm:p-8 md:p-10">
 
-            <p className="text-gray-600 leading-8 text-lg">
-              I don't know your name yet, and maybe
-              we haven't even talked before.
-            </p>
+          {!accepted ? (
+            /* FIRST PAGE */
+            <div className="grid md:grid-cols-2 items-center gap-6 md:gap-10">
 
-            <p className="text-gray-600 leading-8 mt-4">
-              But I'd genuinely like to know you.
-              Maybe we could start with a simple hello
-              and see where a conversation takes us.
-            </p>
+              {/* LEFT SIDE */}
+              <div className="text-center md:text-left">
 
-            <h2 className="text-xl font-serif text-pink-700 mt-7 mb-8">
-              Would you give me a chance to know you? ❤️
-            </h2>
+                <div className="inline-flex items-center gap-2 rounded-full bg-rose-50 border border-rose-100 px-4 py-2 mb-6">
+                  <span className="text-rose-500">✦</span>
+                  <span className="text-[10px] tracking-[3px] text-rose-600 font-semibold">
+                    A LITTLE NOTE FOR YOU
+                  </span>
+                </div>
 
-            {/* YES BUTTON */}
-            <button
-              onClick={() => setAccepted(true)}
-              className="bg-pink-600 hover:bg-pink-700 text-white px-8 py-3 rounded-full shadow-lg transition hover:scale-105"
-            >
-              Yes, let's connect ❤️
-            </button>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#873d56] leading-tight">
+                  Hey,
+                  <br />
+                  Stranger!
+                  <span className="text-rose-400"> 🌷</span>
+                </h1>
 
-            <p className="text-xs text-gray-400 mt-5">
-              Made with a little courage and hope.
-            </p>
+                <div className="w-16 h-1 bg-rose-300 rounded-full my-6 mx-auto md:mx-0" />
 
-            {/* MOVING NO BUTTON */}
-            <button
-              onMouseEnter={moveNoButton}
-              onTouchStart={moveNoButton}
-              onClick={moveNoButton}
-              style={{
-                position: "fixed",
-                top: noPosition.top,
-                left: noPosition.left,
-                zIndex: 50,
-                transition: "top 0.2s ease, left 0.2s ease",
-              }}
-              className="bg-white text-pink-600 border border-pink-200 px-6 py-3 rounded-full shadow-lg whitespace-nowrap"
-            >
-              No 🙈
-            </button>
+                <p className="text-gray-600 text-base md:text-lg leading-7">
+                  I don't know your name yet, and maybe
+                  we haven't even talked before.
+                </p>
 
-            {/* RESPECTFUL DECLINE OPTION */}
-            <button
-              onClick={() => setDeclined(true)}
-              className="mt-8 block mx-auto text-xs text-gray-400 underline hover:text-pink-600"
-            >
-              Not interested? That's completely okay.
-            </button>
-          </>
-        ) : (
-          <>
-            <p className="text-xs tracking-[4px] text-pink-500 font-semibold mb-4">
-              THAT'S A LOVELY START
-            </p>
+                <p className="text-gray-500 text-sm md:text-base leading-7 mt-4">
+                  But I'd genuinely like to know you.
+                  Maybe we could start with a simple hello
+                  and see where a conversation takes us.
+                </p>
 
-            <h1 className="text-3xl md:text-4xl font-serif text-pink-700 mb-5">
-              You've made me smile! ❤️
-            </h1>
-
-            <p className="text-gray-500 leading-7 mb-7">
-              I'm glad you're open to connecting.
-              Let's plan a little meeting whenever
-              you're comfortable.
-            </p>
-
-            {/* CONNECTION FORM */}
-            <div className="space-y-5 text-left">
-
-              {/* DATE AND TIME */}
-              <div>
-                <label className="block text-sm font-semibold text-pink-700 mb-2">
-                  When would you like to meet?
-                </label>
-
-                <input
-                  type="date"
-                  name="date"
-                  min={new Date().toLocaleDateString("en-CA")}
-                  value={form.date}
-                  onChange={handleChange}
-                  className="w-full p-3 rounded-xl border border-pink-200 bg-pink-50 outline-none focus:ring-2 focus:ring-pink-300"
-                />
-
-                <input
-                  type="time"
-                  name="time"
-                  value={form.time}
-                  onChange={handleChange}
-                  className="w-full mt-3 p-3 rounded-xl border border-pink-200 bg-pink-50 outline-none focus:ring-2 focus:ring-pink-300"
-                />
               </div>
 
-              {/* CONTACT DETAILS */}
-              <div>
-                <label className="block text-sm font-semibold text-pink-700 mb-2">
-                  How can we stay connected?
-                </label>
+              {/* RIGHT SIDE */}
+              <div className="text-center bg-gradient-to-br from-[#fff0f3] to-[#fce3e9] rounded-[28px] p-6 md:p-8 border border-rose-100">
 
-                <select
-                  name="contactType"
-                  value={form.contactType}
-                  onChange={handleChange}
-                  className="w-full p-3 rounded-xl border border-pink-200 bg-pink-50 outline-none"
-                >
-                  <option>Instagram ID</option>
-                  <option>Phone Number</option>
-                  <option>Email Address</option>
-                  <option>Something else</option>
-                </select>
+                <div className="text-6xl mb-5 animate-pulse">
+                  💌
+                </div>
 
-                <input
-                  type="text"
-                  name="contact"
-                  value={form.contact}
-                  onChange={handleChange}
-                  placeholder="Your contact information (optional)"
-                  className="w-full mt-3 p-3 rounded-xl border border-pink-200 bg-pink-50 outline-none focus:ring-2 focus:ring-pink-300"
-                />
+                <p className="text-rose-500 text-xs tracking-[3px] font-semibold">
+                  ONE LITTLE QUESTION
+                </p>
+
+                <h2 className="text-2xl md:text-3xl font-serif text-[#873d56] mt-4 leading-snug">
+                  Would you give me a chance to know you?
+                </h2>
+
+                <p className="text-gray-500 text-sm mt-4 mb-8">
+                  No expectations. Just a genuine wish to connect.
+                </p>
+
+                {/* BUTTONS */}
+                <div className="flex items-center justify-center gap-3 flex-wrap min-h-14">
+
+                  <button
+                    onClick={() => setAccepted(true)}
+                    className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white px-7 py-3.5 rounded-full shadow-lg shadow-rose-200 transition-all duration-300 hover:scale-105 font-medium"
+                  >
+                    Yes, let's connect ❤️
+                  </button>
+
+                  {/* NO BUTTON */}
+                  <button
+                    onClick={moveNoButton}
+                    style={
+                      noPosition
+                        ? {
+                            position: "fixed",
+                            left: noPosition.left,
+                            top: noPosition.top,
+                            zIndex: 100,
+                            transition: "all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)",
+                          }
+                        : {}
+                    }
+                    className="bg-white text-rose-500 border border-rose-200 hover:bg-rose-50 px-7 py-3.5 rounded-full shadow-sm transition-all duration-300 font-medium whitespace-nowrap"
+                  >
+                    No 🙈
+                  </button>
+
+                </div>
+
+                <p className="text-[11px] text-gray-400 mt-7">
+                  A little courage can start a beautiful story.
+                </p>
+
               </div>
-
-              {/* PERSONAL MESSAGE */}
-              <div>
-                <label className="block text-sm font-semibold text-pink-700 mb-2">
-                  Anything you'd like to say?
-                </label>
-
-                <textarea
-                  name="message"
-                  value={form.message}
-                  onChange={handleChange}
-                  placeholder="Let's start with a hello..."
-                  rows="3"
-                  className="w-full p-3 rounded-xl border border-pink-200 bg-pink-50 outline-none resize-none focus:ring-2 focus:ring-pink-300"
-                />
-              </div>
-
-              <p className="text-xs text-gray-400 leading-5">
-                Sharing your contact information is entirely
-                optional. Please share only what you're
-                comfortable sharing.
-              </p>
-
-              {/* WHATSAPP */}
-              <button
-                onClick={sendWhatsApp}
-                className="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-full shadow-md transition"
-              >
-                Send through WhatsApp 💚
-              </button>
-
-              {/* EMAIL */}
-              <button
-                onClick={sendEmail}
-                className="w-full bg-pink-100 hover:bg-pink-200 text-pink-700 py-3 rounded-full transition"
-              >
-                Send through Email ✉️
-              </button>
-
-              {/* DECLINE */}
-              <button
-                onClick={() => setDeclined(true)}
-                className="w-full text-gray-400 text-xs underline py-2"
-              >
-                I'd rather not continue
-              </button>
-
             </div>
-          </>
-        )}
 
-        <div className="mt-9 text-xs text-pink-300">
-          A little courage can start a beautiful conversation ❤️
+          ) : (
+            /* CONNECTION PAGE */
+            <div className="max-w-3xl mx-auto">
+
+              <div className="text-center mb-7">
+                <div className="text-5xl mb-3">🌹</div>
+
+                <p className="text-[10px] tracking-[4px] text-rose-500 font-semibold">
+                  THAT'S A LOVELY START
+                </p>
+
+                <h1 className="text-3xl md:text-4xl font-serif text-[#873d56] mt-3">
+                  You've made me smile! ❤️
+                </h1>
+
+                <p className="text-gray-500 text-sm mt-3">
+                  Let's start with a simple conversation.
+                  Meet whenever you feel comfortable.
+                </p>
+              </div>
+
+              <div className="bg-[#fff8fa] border border-rose-100 rounded-3xl p-5 md:p-7">
+
+                <div className="grid md:grid-cols-2 gap-5">
+
+                  {/* DATE */}
+                  <div>
+                    <label className="block text-sm font-semibold text-[#873d56] mb-2">
+                      <span className="mr-2">📅</span>
+                      Preferred meeting date
+                    </label>
+
+                    <input
+                      type="date"
+                      name="date"
+                      min={new Date().toLocaleDateString("en-CA")}
+                      value={form.date}
+                      onChange={handleChange}
+                      className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm text-gray-600 outline-none focus:ring-2 focus:ring-rose-200"
+                    />
+                  </div>
+
+                  {/* TIME */}
+                  <div>
+                    <label className="block text-sm font-semibold text-[#873d56] mb-2">
+                      <span className="mr-2">🕒</span>
+                      Preferred meeting time
+                    </label>
+
+                    <input
+                      type="time"
+                      name="time"
+                      value={form.time}
+                      onChange={handleChange}
+                      className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm text-gray-600 outline-none focus:ring-2 focus:ring-rose-200"
+                    />
+                  </div>
+
+                  {/* CONTACT TYPE */}
+                  <div>
+                    <label className="block text-sm font-semibold text-[#873d56] mb-2">
+                      <span className="mr-2">💬</span>
+                      How can we connect?
+                    </label>
+
+                    <select
+                      name="contactType"
+                      value={form.contactType}
+                      onChange={handleChange}
+                      className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm text-gray-600 outline-none focus:ring-2 focus:ring-rose-200"
+                    >
+                      <option>Instagram ID</option>
+                      <option>Phone Number</option>
+                      <option>Email Address</option>
+                      <option>Something else</option>
+                    </select>
+                  </div>
+
+                  {/* CONTACT */}
+                  <div>
+                    <label className="block text-sm font-semibold text-[#873d56] mb-2">
+                      <span className="mr-2">📱</span>
+                      Your contact information
+                    </label>
+
+                    <input
+                      type="text"
+                      name="contact"
+                      value={form.contact}
+                      onChange={handleChange}
+                      placeholder="Only if you're comfortable"
+                      className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-rose-200"
+                    />
+                  </div>
+
+                  {/* MESSAGE */}
+                  <div className="md:col-span-2">
+                    <label className="block text-sm font-semibold text-[#873d56] mb-2">
+                      A little message (optional)
+                    </label>
+
+                    <textarea
+                      name="message"
+                      value={form.message}
+                      onChange={handleChange}
+                      rows={2}
+                      placeholder="Let's start with a hello..."
+                      className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm outline-none resize-none focus:ring-2 focus:ring-rose-200"
+                    />
+                  </div>
+
+                </div>
+
+                <p className="text-xs text-gray-400 mt-4 text-center leading-5">
+                  Your contact details are optional. Share only
+                  what you're comfortable sharing.
+                </p>
+
+                {/* SEND BUTTONS */}
+                <div className="grid sm:grid-cols-2 gap-3 mt-5">
+
+                  <button
+                    onClick={sendWhatsApp}
+                    className="bg-[#20b66a] hover:bg-[#159b57] text-white rounded-xl py-3.5 font-medium text-sm shadow-lg shadow-green-100 transition-all hover:-translate-y-0.5"
+                  >
+                    WhatsApp 💚
+                  </button>
+
+                  <button
+                    onClick={sendEmail}
+                    className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white rounded-xl py-3.5 font-medium text-sm shadow-lg shadow-rose-100 transition-all hover:-translate-y-0.5"
+                  >
+                    Send Email ✉️
+                  </button>
+
+                </div>
+
+                <button
+                  onClick={() => setDeclined(true)}
+                  className="block mx-auto mt-5 text-xs text-gray-400 underline hover:text-rose-500"
+                >
+                  I'd rather not continue
+                </button>
+
+              </div>
+            </div>
+          )}
         </div>
 
-      </div>
-    </div>
-  );
-};
+        {/* FOOTER */}
+        <div className="border-t border-rose-100 py-4 px-5 text-center">
+          <p className="text-[11px] text-rose-400 tracking-wide">
+            MADE WITH A LITTLE COURAGE & LOTS OF HOPE ♡
+          </p>
+        </div>
 
-export default App;
+      </section>
+    </main>
+  );
+}
