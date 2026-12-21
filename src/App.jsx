@@ -4,6 +4,7 @@ import { useState } from "react";
 export default function App() {
   const [accepted, setAccepted] = useState(false);
   const [declined, setDeclined] = useState(false);
+  const [magic, setMagic] = useState(false);
   const [noPosition, setNoPosition] = useState(null);
 
   const [form, setForm] = useState({
@@ -14,13 +15,25 @@ export default function App() {
     message: "",
   });
 
-  // YOUR CONTACT DETAILS
+  // Your contact details
   const MY_WHATSAPP = "919142511468";
   const MY_EMAIL = "amarnathgithub@gmail.com";
 
-  // Move NO button to a random position
+  // Magical YES animation
+  const handleYes = () => {
+    if (magic) return;
+
+    setMagic(true);
+
+    window.setTimeout(() => {
+      setAccepted(true);
+      setMagic(false);
+    }, 3000);
+  };
+
+  // Playful NO button
   const moveNoButton = () => {
-    const buttonWidth = 155;
+    const buttonWidth = 140;
     const buttonHeight = 55;
 
     const maxX = Math.max(10, window.innerWidth - buttonWidth - 15);
@@ -79,11 +92,18 @@ Message: ${form.message || "Looking forward to knowing you!"}
       `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
   };
 
-  // DECLINED PAGE
+  const resetPage = () => {
+    setAccepted(false);
+    setDeclined(false);
+    setMagic(false);
+    setNoPosition(null);
+  };
+
+  // Respectful decline page
   if (declined) {
     return (
-      <main className="min-h-[100svh] flex items-center justify-center bg-[#fff4f5] p-5">
-        <div className="bg-white max-w-md w-full rounded-[32px] p-10 text-center shadow-xl border border-rose-100">
+      <main className="min-h-screen flex items-center justify-center bg-[#fff4f5] p-5">
+        <div className="bg-white max-w-md w-full rounded-[32px] p-10 text-center shadow-2xl">
           <div className="text-6xl mb-5">🌷</div>
           <h1 className="text-3xl font-serif text-rose-800 mb-4">
             Thank you for being honest.
@@ -101,280 +121,389 @@ Message: ${form.message || "Looking forward to knowing you!"}
   }
 
   return (
-    <main className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#fff0f2] via-[#fff8f5] to-[#fce1e8] px-4 py-5 md:py-6">
+    <>
+      <style>{`
+        @keyframes floatHeart {
+          0% {
+            transform: translateY(100vh) rotate(0deg) scale(.5);
+            opacity: 0;
+          }
+          15% { opacity: 1; }
+          100% {
+            transform: translateY(-110vh) rotate(360deg) scale(1.3);
+            opacity: 0;
+          }
+        }
 
-      {/* BACKGROUND DECORATIONS */}
-      <div className="absolute top-10 left-10 text-rose-200 text-5xl opacity-60 pointer-events-none">
-        ♡
-      </div>
-      <div className="absolute bottom-10 right-12 text-rose-200 text-6xl opacity-60 pointer-events-none">
-        ♡
-      </div>
-      <div className="absolute top-1/4 right-10 text-rose-300 text-2xl pointer-events-none">
-        ✦
-      </div>
-      <div className="absolute bottom-1/4 left-12 text-rose-300 text-2xl pointer-events-none">
-        ✧
-      </div>
+        @keyframes sparkle {
+          0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+          50% { opacity: 1; transform: scale(1.4) rotate(90deg); }
+        }
 
-      {/* MAIN CARD */}
-      <section className="relative z-10 w-full max-w-4xl bg-white/80 backdrop-blur-xl border border-white rounded-[32px] shadow-[0_25px_80px_rgba(190,90,120,0.15)] overflow-hidden">
+        @keyframes reveal {
+          0% { opacity: 0; transform: scale(.7) translateY(30px); }
+          100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
 
-        {/* TOP DECORATIVE LINE */}
-        <div className="h-1.5 bg-gradient-to-r from-rose-200 via-rose-500 to-rose-200" />
+        @keyframes glow {
+          0%, 100% { box-shadow: 0 0 20px #fb7185; }
+          50% { box-shadow: 0 0 70px #f9a8d4, 0 0 120px #fda4af; }
+        }
 
-        <div className="p-6 sm:p-8 md:p-10">
+        @keyframes fadeOut {
+          0% { opacity: 0; }
+          30% { opacity: 1; }
+          100% { opacity: 0; }
+        }
 
-          {!accepted ? (
-            /* FIRST PAGE */
-            <div className="grid md:grid-cols-2 items-center gap-6 md:gap-10">
+        .heart-particle {
+          position: absolute;
+          bottom: -50px;
+          animation: floatHeart 3s ease-in forwards;
+          pointer-events: none;
+        }
 
-              {/* LEFT SIDE */}
-              <div className="text-center md:text-left">
+        .sparkle {
+          position: absolute;
+          animation: sparkle 1.3s ease-in-out infinite;
+          pointer-events: none;
+        }
 
-                <div className="inline-flex items-center gap-2 rounded-full bg-rose-50 border border-rose-100 px-4 py-2 mb-6">
-                  <span className="text-rose-500">✦</span>
-                  <span className="text-[10px] tracking-[3px] text-rose-600 font-semibold">
-                    A LITTLE NOTE FOR YOU
-                  </span>
-                </div>
+        .magic-card {
+          animation: reveal 1.2s ease-out forwards, glow 2s ease-in-out infinite;
+        }
 
-                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-[#873d56] leading-tight">
-                  Hey,
-                  <br />
-                  Library Mate!
-                  <span className="text-rose-400"> 🌷</span>
-                </h2>
+        .magic-background {
+          animation: fadeOut 3s ease-in-out forwards;
+        }
+      `}</style>
 
-                <div className="w-16 h-1 bg-rose-300 rounded-full my-6 mx-auto md:mx-0" />
+      <main
+        className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 py-8"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(35, 20, 30, .66), rgba(35, 20, 30, .72)),
+            url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=85&w=2000&auto=format&fit=crop")
+          `,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundAttachment: "fixed",
+        }}
+      >
+        {/* Background atmosphere */}
+        <div className="absolute inset-0 bg-gradient-to-br from-rose-950/20 via-transparent to-pink-950/30 pointer-events-none" />
 
-                <p className="text-gray-600 text-base md:text-lg leading-7">
-                  I don't know your name yet, and maybe
-                  we haven't even talked before.
-                </p>
+        {/* Magical YES animation */}
+        {magic && (
+          <div className="fixed inset-0 z-[200] flex items-center justify-center bg-[#270f25] overflow-hidden">
+            <div className="absolute inset-0 magic-background bg-gradient-to-br from-rose-900 via-purple-950 to-[#180d25]" />
 
-                <p className="text-gray-500 text-sm md:text-base leading-7 mt-4">
-                  But I'd genuinely like to know you.
-                  Maybe we could start with a simple hello
-                  and see where a conversation takes us.
-                </p>
+            {Array.from({ length: 35 }).map((_, i) => (
+              <span
+                key={i}
+                className="heart-particle text-rose-300"
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  fontSize: `${16 + Math.random() * 30}px`,
+                  animationDelay: `${Math.random() * 1.2}s`,
+                }}
+              >
+                {["♥", "♡", "✦", "🌸"][i % 4]}
+              </span>
+            ))}
 
-              </div>
+            {Array.from({ length: 25 }).map((_, i) => (
+              <span
+                key={i}
+                className="sparkle text-yellow-100 text-2xl"
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  top: `${Math.random() * 100}%`,
+                  animationDelay: `${Math.random() * 1.5}s`,
+                }}
+              >
+                ✨
+              </span>
+            ))}
 
-              {/* RIGHT SIDE */}
-              <div className="text-center bg-gradient-to-br from-[#fff0f3] to-[#fce3e9] rounded-[28px] p-6 md:p-8 border border-rose-100">
+            <div className="magic-card relative z-10 mx-5 max-w-2xl rounded-[35px] border border-rose-200/40 bg-white/10 p-8 sm:p-14 text-center backdrop-blur-xl">
+              <div className="text-6xl sm:text-7xl mb-7">💗</div>
 
-                <div className="text-6xl mb-5 animate-pulse">
-                  💌
-                </div>
+              <p className="text-rose-200 text-xs tracking-[5px] mb-5">
+                A LITTLE MAGIC HAPPENED
+              </p>
 
-                <p className="text-rose-500 text-xs tracking-[3px] font-semibold">
-                  ONE LITTLE QUESTION
-                </p>
+              <h1 className="font-serif text-4xl sm:text-6xl text-white leading-tight">
+                You just made
+                <br />
+                my day beautiful.
+              </h1>
 
-                <h2 className="text-2xl md:text-3xl font-serif text-[#873d56] mt-4 leading-snug">
-                  Would you give me a chance to know you?
-                </h2>
+              <p className="text-rose-100/90 mt-7 text-lg leading-8">
+                Maybe the best chapter begins
+                <br className="hidden sm:block" />
+                with a simple hello.
+              </p>
 
-                <p className="text-gray-500 text-sm mt-4 mb-8">
-                  No expectations. Just a genuine wish to connect.
-                </p>
+              <div className="text-3xl mt-8">🌹 ✨ 🌷</div>
 
-                {/* BUTTONS */}
-                <div className="flex items-center justify-center gap-3 flex-wrap min-h-14">
-
-                  <button
-                    onClick={() => setAccepted(true)}
-                    className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white px-7 py-3.5 rounded-full shadow-lg shadow-rose-200 transition-all duration-300 hover:scale-105 font-medium"
-                  >
-                    Yes, let's connect ❤️
-                  </button>
-
-                  {/* NO BUTTON */}
-                  <button
-                    onClick={moveNoButton}
-                    style={
-                      noPosition
-                        ? {
-                            position: "fixed",
-                            left: noPosition.left,
-                            top: noPosition.top,
-                            zIndex: 100,
-                            transition: "all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)",
-                          }
-                        : {}
-                    }
-                    className="bg-white text-rose-500 border border-rose-200 hover:bg-rose-50 px-7 py-3.5 rounded-full shadow-sm transition-all duration-300 font-medium whitespace-nowrap"
-                  >
-                    No 🙈
-                  </button>
-
-                </div>
-
-                <p className="text-[11px] text-gray-400 mt-7">
-                  A little courage can start a beautiful story.
-                </p>
-
-              </div>
+              <p className="text-rose-200 text-xs tracking-widest mt-7">
+                TURNING A PAGE TO SOMETHING NEW...
+              </p>
             </div>
+          </div>
+        )}
 
-          ) : (
-            /* CONNECTION PAGE */
-            <div className="max-w-3xl mx-auto">
+        {/* Main content */}
+        <section className="relative z-10 w-full max-w-5xl overflow-hidden rounded-[32px] border border-white/30 bg-white/90 shadow-2xl backdrop-blur-xl">
 
-              <div className="text-center mb-7">
-                <div className="text-5xl mb-3">🌹</div>
+          <div className="h-1.5 bg-gradient-to-r from-rose-300 via-pink-600 to-rose-300" />
 
-                <p className="text-[10px] tracking-[4px] text-rose-500 font-semibold">
-                  THAT'S A LOVELY START
-                </p>
+          <div className="p-6 sm:p-10 md:p-12">
 
-                <h1 className="text-3xl md:text-4xl font-serif text-[#873d56] mt-3">
-                  You've made me smile! ❤️
-                </h1>
+            {!accepted ? (
+              <div className="grid md:grid-cols-2 items-center gap-10">
 
-                <p className="text-gray-500 text-sm mt-3">
-                  Let's start with a simple conversation.
-                  Meet whenever you feel comfortable.
-                </p>
-              </div>
+                {/* Left side */}
+                <div className="text-center md:text-left">
 
-              <div className="bg-[#fff8fa] border border-rose-100 rounded-3xl p-5 md:p-7">
-
-                <div className="grid md:grid-cols-2 gap-5">
-
-                  {/* DATE */}
-                  <div>
-                    <label className="block text-sm font-semibold text-[#873d56] mb-2">
-                      <span className="mr-2">📅</span>
-                      Preferred meeting date
-                    </label>
-
-                    <input
-                      type="date"
-                      name="date"
-                      min={new Date().toLocaleDateString("en-CA")}
-                      value={form.date}
-                      onChange={handleChange}
-                      className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm text-gray-600 outline-none focus:ring-2 focus:ring-rose-200"
-                    />
+                  <div className="inline-flex items-center gap-2 rounded-full bg-rose-50 border border-rose-100 px-4 py-2 mb-7">
+                    <span>📚</span>
+                    <span className="text-[10px] tracking-[3px] text-rose-600 font-semibold">
+                      A LITTLE NOTE FOR YOU
+                    </span>
                   </div>
 
-                  {/* TIME */}
-                  <div>
-                    <label className="block text-sm font-semibold text-[#873d56] mb-2">
-                      <span className="mr-2">🕒</span>
-                      Preferred meeting time
-                    </label>
+                  <h1 className="text-4xl sm:text-6xl font-serif text-[#873d56] leading-tight">
+                    Hey,
+                    <br />
+                    Library Mate!
+                    <span className="text-rose-400"> 🌷</span>
+                  </h1>
 
-                    <input
-                      type="time"
-                      name="time"
-                      value={form.time}
-                      onChange={handleChange}
-                      className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm text-gray-600 outline-none focus:ring-2 focus:ring-rose-200"
-                    />
+                  <div className="w-16 h-1 bg-rose-300 rounded-full my-7 mx-auto md:mx-0" />
+
+                  <p className="text-gray-600 text-base sm:text-lg leading-8">
+                    Among all the books, pages and quiet moments,
+                    there's someone I'd genuinely like to know better.
+                  </p>
+
+                  <p className="text-gray-500 text-sm sm:text-base leading-7 mt-5">
+                    Maybe we could start with a simple hello,
+                    share a little conversation, and see where
+                    this beautiful story goes.
+                  </p>
+
+                  <div className="mt-8 text-rose-400 text-sm tracking-widest">
+                    ✦ A SMALL QUESTION, A BIG HOPE ✦
+                  </div>
+                </div>
+
+                {/* Right side */}
+                <div className="relative text-center bg-gradient-to-br from-[#fff0f4] to-[#fce3eb] rounded-[28px] p-7 sm:p-10 border border-rose-100 shadow-inner">
+
+                  <div className="text-6xl mb-6 animate-pulse">
+                    💌
                   </div>
 
-                  {/* CONTACT TYPE */}
-                  <div>
-                    <label className="block text-sm font-semibold text-[#873d56] mb-2">
-                      <span className="mr-2">💬</span>
-                      How can we connect?
-                    </label>
+                  <p className="text-rose-500 text-xs tracking-[4px] font-semibold">
+                    ONE LITTLE QUESTION
+                  </p>
 
-                    <select
-                      name="contactType"
-                      value={form.contactType}
-                      onChange={handleChange}
-                      className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm text-gray-600 outline-none focus:ring-2 focus:ring-rose-200"
+                  <h2 className="text-3xl sm:text-4xl font-serif text-[#873d56] mt-5 leading-snug">
+                    Would you give me a chance to know you?
+                  </h2>
+
+                  <p className="text-gray-500 text-sm mt-5 mb-9 leading-6">
+                    No expectations. No pressure.
+                    Just a genuine wish to connect.
+                  </p>
+
+                  <div className="flex items-center justify-center gap-3 flex-wrap min-h-14">
+
+                    <button
+                      onClick={handleYes}
+                      disabled={magic}
+                      className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 disabled:opacity-70 text-white px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all duration-300 hover:scale-105 font-semibold"
                     >
-                      <option>Instagram ID</option>
-                      <option>Phone Number</option>
-                      <option>Email Address</option>
-                      <option>Something else</option>
-                    </select>
+                      Yes, let's connect ❤️
+                    </button>
+
+                    <button
+                      onClick={moveNoButton}
+                      style={
+                        noPosition
+                          ? {
+                              position: "fixed",
+                              left: noPosition.left,
+                              top: noPosition.top,
+                              zIndex: 100,
+                              transition: "all .3s ease",
+                            }
+                          : {}
+                      }
+                      className="bg-white text-rose-500 border border-rose-200 hover:bg-rose-50 px-8 py-4 rounded-full shadow-sm transition-all font-medium whitespace-nowrap"
+                    >
+                      No 🙈
+                    </button>
+
                   </div>
 
-                  {/* CONTACT */}
-                  <div>
-                    <label className="block text-sm font-semibold text-[#873d56] mb-2">
-                      <span className="mr-2">📱</span>
-                      Your contact information
-                    </label>
-
-                    <input
-                      type="text"
-                      name="contact"
-                      value={form.contact}
-                      onChange={handleChange}
-                      placeholder="Only if you're comfortable"
-                      className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-rose-200"
-                    />
-                  </div>
-
-                  {/* MESSAGE */}
-                  <div className="md:col-span-2">
-                    <label className="block text-sm font-semibold text-[#873d56] mb-2">
-                      A little message (optional)
-                    </label>
-
-                    <textarea
-                      name="message"
-                      value={form.message}
-                      onChange={handleChange}
-                      rows={2}
-                      placeholder="Let's start with a hello..."
-                      className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm outline-none resize-none focus:ring-2 focus:ring-rose-200"
-                    />
-                  </div>
-
-                </div>
-
-                <p className="text-xs text-gray-400 mt-4 text-center leading-5">
-                  Your contact details are optional. Share only
-                  what you're comfortable sharing.
-                </p>
-
-                {/* SEND BUTTONS */}
-                <div className="grid sm:grid-cols-2 gap-3 mt-5">
+                  <p className="text-[11px] text-gray-400 mt-8">
+                    A little courage can start a beautiful story.
+                  </p>
 
                   <button
-                    onClick={sendWhatsApp}
-                    className="bg-[#20b66a] hover:bg-[#159b57] text-white rounded-xl py-3.5 font-medium text-sm shadow-lg shadow-green-100 transition-all hover:-translate-y-0.5"
+                    onClick={() => setDeclined(true)}
+                    className="mt-5 text-xs text-gray-400 underline hover:text-rose-500"
                   >
-                    WhatsApp 💚
+                    I'd rather not continue
                   </button>
-
-                  <button
-                    onClick={sendEmail}
-                    className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white rounded-xl py-3.5 font-medium text-sm shadow-lg shadow-rose-100 transition-all hover:-translate-y-0.5"
-                  >
-                    Send Email ✉️
-                  </button>
-
                 </div>
-
-                <button
-                  onClick={() => setDeclined(true)}
-                  className="block mx-auto mt-5 text-xs text-gray-400 underline hover:text-rose-500"
-                >
-                  I'd rather not continue
-                </button>
-
               </div>
-            </div>
-          )}
-        </div>
+            ) : (
 
-        {/* FOOTER */}
-        <div className="border-t border-rose-100 py-4 px-5 text-center">
-          <p className="text-[11px] text-rose-400 tracking-wide">
-            MADE WITH A LITTLE COURAGE & LOTS OF HOPE ♡
-          </p>
-        </div>
+              /* Connection form */
+              <div className="max-w-3xl mx-auto">
 
-      </section>
-    </main>
+                <div className="text-center mb-8">
+                  <div className="text-6xl mb-4">🌹</div>
+
+                  <p className="text-rose-500 text-xs tracking-[4px] font-semibold">
+                    A BEAUTIFUL NEW CHAPTER
+                  </p>
+
+                  <h1 className="text-3xl sm:text-5xl font-serif text-[#873d56] mt-4">
+                    You've made me smile! ❤️
+                  </h1>
+
+                  <p className="text-gray-500 text-sm mt-4 leading-7">
+                    Let's start with a simple conversation.
+                    We can meet whenever you feel comfortable.
+                  </p>
+                </div>
+
+                <div className="bg-[#fff8fa] border border-rose-100 rounded-3xl p-5 sm:p-8">
+
+                  <div className="grid sm:grid-cols-2 gap-5">
+
+                    <div>
+                      <label className="block text-sm font-semibold text-[#873d56] mb-2">
+                        📅 Preferred meeting date
+                      </label>
+                      <input
+                        type="date"
+                        name="date"
+                        min={new Date().toLocaleDateString("en-CA")}
+                        value={form.date}
+                        onChange={handleChange}
+                        className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-rose-200"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-[#873d56] mb-2">
+                        🕒 Preferred meeting time
+                      </label>
+                      <input
+                        type="time"
+                        name="time"
+                        value={form.time}
+                        onChange={handleChange}
+                        className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-rose-200"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-[#873d56] mb-2">
+                        💬 How can we connect?
+                      </label>
+                      <select
+                        name="contactType"
+                        value={form.contactType}
+                        onChange={handleChange}
+                        className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-rose-200"
+                      >
+                        <option>Instagram ID</option>
+                        <option>Phone Number</option>
+                        <option>Email Address</option>
+                        <option>Something else</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-[#873d56] mb-2">
+                        📱 Your contact information
+                      </label>
+                      <input
+                        type="text"
+                        name="contact"
+                        value={form.contact}
+                        onChange={handleChange}
+                        placeholder="Only if you're comfortable"
+                        className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-rose-200"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="block text-sm font-semibold text-[#873d56] mb-2">
+                        A little message (optional)
+                      </label>
+                      <textarea
+                        name="message"
+                        value={form.message}
+                        onChange={handleChange}
+                        rows={3}
+                        placeholder="Let's start with a hello..."
+                        className="w-full bg-white border border-rose-200 rounded-xl px-4 py-3 text-sm outline-none resize-none focus:ring-2 focus:ring-rose-200"
+                      />
+                    </div>
+
+                  </div>
+
+                  <p className="text-xs text-gray-400 mt-5 text-center leading-6">
+                    Your contact details are optional.
+                    Share only what you're comfortable sharing.
+                  </p>
+
+                  <div className="grid sm:grid-cols-2 gap-3 mt-6">
+
+                    <button
+                      onClick={sendWhatsApp}
+                      className="bg-[#20b66a] hover:bg-[#159b57] text-white rounded-xl py-4 font-semibold text-sm shadow-lg transition-all hover:-translate-y-1"
+                    >
+                      Continue with WhatsApp 💚
+                    </button>
+
+                    <button
+                      onClick={sendEmail}
+                      className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white rounded-xl py-4 font-semibold text-sm shadow-lg transition-all hover:-translate-y-1"
+                    >
+                      Continue with Email ✉️
+                    </button>
+
+                  </div>
+
+                  <button
+                    onClick={() => setDeclined(true)}
+                    className="block mx-auto mt-6 text-xs text-gray-400 underline hover:text-rose-500"
+                  >
+                    I'd rather not continue
+                  </button>
+
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="border-t border-rose-100 py-5 px-5 text-center">
+            <p className="text-[10px] text-rose-400 tracking-[3px]">
+              MADE WITH A LITTLE COURAGE & LOTS OF HOPE ♡
+            </p>
+          </div>
+
+        </section>
+      </main>
+    </>
   );
 }
