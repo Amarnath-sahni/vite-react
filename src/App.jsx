@@ -15,8 +15,8 @@ export default function App() {
   });
 
   // YOUR CONTACT DETAILS
-  const MY_WHATSAPP = "91XXXXXXXXXX";
-  const MY_EMAIL = "your-email@example.com";
+  const MY_WHATSAPP = "919142511468";
+  const MY_EMAIL = "amarnathgithub@gmail.com";
 
   // Move NO button to a random position
   const moveNoButton = () => {
